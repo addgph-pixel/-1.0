@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সুন্দরবন কুরিয়ার কন্ডিশন পে | Sundarban Courier Condition Pay</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #E2E8F0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .theme-transition {
+            transition: background-color 0.3s ease, background-image 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal-pop {
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center items-start sm:py-6 font-sans text-slate-800 antialiased">
+
+    <!-- Main Mobile-First App Container -->
+    <div id="app-container" class="w-full max-w-[460px] bg-[#F1F5F9] min-h-screen sm:min-h-[840px] sm:rounded-[30px] shadow-2xl overflow-hidden flex flex-col relative border border-slate-300/70">
+        
+        <!-- Toast Notification Banner -->
+        <div id="toast-banner" class="fixed sm:absolute top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 w-[90%] max-w-[390px]">
+            <div id="toast-inner" class="bg-slate-900/95 backdrop-blur-md text-white px-4 py-2.5 rounded-xl shadow-lg border border-white/15 text-xs font-semibold flex items-center justify-center gap-2 text-center">
+                <span id="toast-icon">ℹ️</span>
+                <span id="toast-text">Notification</span>
+            </div>
+        </div>
+
+        <!-- Top Corporate Header Card with Delivery Illustration Watermark -->
+        <header id="app-header" style="background: linear-gradient(135deg, #0B3B60 0%, #06243D 100%);" class="text-white px-5 pt-5 pb-6 rounded-b-[28px] shadow-lg theme-transition relative overflow-hidden">
+            <!-- Transparent Delivery Person & Parcel Box Watermark -->
+            <div class="absolute right-0 bottom-0 top-0 w-44 opacity-25 pointer-events-none flex items-center justify-end overflow-hidden z-0">
+                <svg viewBox="0 0 200 160" class="w-full h-full object-contain transform translate-x-6 translate-y-2">
+                    <circle cx="45" cy="40" r="14" fill="#fbbf24"/>
+                    <path d="M30 30 Q45 22 55 32 L53 38 L32 38 Z" fill="#ef4444"/>
+                    <rect x="30" y="54" width="28" height="38" rx="6" fill="#ef4444"/>
+                    <path d="M58 60 L78 68 L74 78 L54 70 Z" fill="#3b82f6"/>
+                    <path d="M36 92 L36 135 L46 135 L46 96 Z" fill="#1d4ed8"/>
+                    <path d="M50 92 L50 135 L60 135 L60 96 Z" fill="#1d4ed8"/>
+                    <!-- Parcel Box -->
+                    <rect x="62" y="58" width="34" height="28" rx="2" fill="#d97706"/>
+                    <path d="M62 66 L96 66" stroke="#b45309" stroke-width="2"/>
+                    <!-- Stack of packages -->
+                    <rect x="110" y="90" width="70" height="26" rx="4" fill="#f59e0b"/>
+                    <path d="M100 74 Q135 60 170 78 L175 92 L105 92 Z" fill="#e2e8f0" opacity="0.9"/>
+                    <path d="M120 60 Q150 48 180 64 L175 74 L115 74 Z" fill="#fbbf24" opacity="0.9"/>
+                </svg>
+            </div>
+
+            <!-- Header Top Row -->
+            <div class="flex items-center justify-between gap-2 mb-4 relative z-10">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <div id="brand-icon-box" class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/20 backdrop-blur-md flex items-center justify-center border border-amber-400/40 shadow-inner">
+                        <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 id="txt-brand-name" class="font-bold text-[15px] sm:text-base leading-snug tracking-tight text-white">সুন্দরবন কুরিয়ার কন্ডিশন পে</h1>
+                        <p class="text-[11px] text-slate-200/90 flex items-center gap-1.5 mt-0.5">
+                            <span id="status-pulse-dot" class="w-2 h-2 shrink-0 rounded-full bg-amber-400 inline-block animate-pulse"></span>
+                            <span id="txt-brand-sub" class="truncate">কাস্টমার সার্ভিস ও পেমেন্ট পোর্টাল</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Reset & Language Toggle -->
+                <div class="flex items-center gap-1.5 shrink-0 z-10">
+                    <button type="button" id="btn-reset-theme" onclick="resetSelection()" title="Reset Selection" class="hidden bg-white/15 hover:bg-white/25 active:scale-95 text-white p-1.5 rounded-full border border-white/25 transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    </button>
+
+                    <button type="button" onclick="toggleLanguage()" class="bg-white/15 hover:bg-white/25 active:scale-95 transition-all backdrop-blur-md border border-white/25 rounded-full p-1 flex items-center text-xs font-semibold cursor-pointer shadow-xs" aria-label="Switch Language">
+                        <span id="lang-bn" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold shadow-xs transition-all">বাংলা</span>
+                        <span id="lang-en" class="px-2.5 py-0.5 rounded-full text-white transition-all font-inter">EN</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Payable Summary Banner -->
+            <div class="bg-black/20 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15 flex items-center justify-between relative z-10">
+                <div>
+                    <span id="txt-payable-label" class="text-xs text-white/80 block">পরিশোধযোগ্য কন্ডিশন পেমেন্ট</span>
+                    <div class="text-2xl font-bold font-inter tracking-tight tabular-nums mt-0.5 text-white flex items-baseline gap-1">
+                        <span class="text-amber-400">৳</span>
+                        <span id="header-amount">00</span>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span id="txt-selected-method-label" class="text-[11px] text-white/80 block">পেমেন্ট মাধ্যম</span>
+                    <span id="header-method-badge" class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-1 rounded-lg bg-white/95 text-slate-800 text-xs font-bold shadow-xs">
+                        <span id="header-method-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        <span id="header-method-name">নির্বাচন করুন</span>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Navigation Tabs -->
+        <div class="px-4 pt-3.5 pb-1">
+            <div class="bg-white p-1 rounded-xl border border-slate-200/90 shadow-2xs grid grid-cols-2 gap-1">
+                <button type="button" id="tab-payment" onclick="switchTab('payment')" class="py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer bg-[#0B3B60] text-white shadow-xs">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <span id="txt-tab-payment">পেমেন্ট করুন</span>
+                </button>
+                <button type="button" id="tab-tracking" onclick="switchTab('tracking')" class="py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer text-slate-600 hover:bg-slate-50">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                    <span id="txt-tab-tracking">পেমেন্ট ট্র্যাকিং</span>
+                    <span id="nav-history-badge" class="px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 font-inter text-[10px] font-bold">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 1: MAKE PAYMENT FORM -->
+        <main id="view-payment" class="flex-1 px-4 py-3 space-y-3.5 overflow-y-auto pb-28">
+
+            <!-- STEP 1: Select Payment Method -->
+            <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <span id="step1-badge" style="background-color: #0B3B60;" class="w-5 h-5 rounded-full text-white text-xs flex items-center justify-center font-inter theme-transition">1</span>
+                        <span id="txt-step1-title">পেমেন্ট মাধ্যম নির্বাচন করুন</span>
+                    </h2>
+                    <span id="txt-step1-hint" class="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">বিকাশ বা নগদ</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- bKash Option Card -->
+                    <button type="button" id="card-bkash" onclick="selectMethod('bkash')" class="relative rounded-xl px-3.5 py-2.5 border-2 border-slate-200 bg-slate-50/40 hover:border-[#E2136E]/50 hover:bg-[#FDF2F7]/40 text-left transition-all duration-200 flex items-center justify-between cursor-pointer">
+                        <div>
+                            <div class="font-bold text-slate-900 text-[15px] leading-tight">বিকাশ <span class="font-inter text-xs font-semibold text-[#E2136E]">bKash</span></div>
+                            <span id="txt-bkash-tag" class="text-[11px] text-slate-500 mt-0.5 block">পার্সোনাল / সেন্ড মানি</span>
+                        </div>
+                        <div id="check-bkash" class="w-5 h-5 rounded-full bg-[#E2136E] text-white flex items-center justify-center shrink-0 shadow-xs transition-transform scale-0">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                    </button>
+
+                    <!-- Nagad Option Card -->
+                    <button type="button" id="card-nagad" onclick="selectMethod('nagad')" class="relative rounded-xl px-3.5 py-2.5 border-2 border-slate-200 bg-slate-50/40 hover:border-[#F15A24]/50 hover:bg-[#FFF8F1]/40 text-left transition-all duration-200 flex items-center justify-between cursor-pointer">
+                        <div>
+                            <div class="font-bold text-slate-900 text-[15px] leading-tight">নগদ <span class="font-inter text-xs font-semibold text-[#F15A24]">Nagad</span></div>
+                            <span id="txt-nagad-tag" class="text-[11px] text-slate-500 mt-0.5 block">পার্সোনাল / সেন্ড মানি</span>
+                        </div>
+                        <div id="check-nagad" class="w-5 h-5 rounded-full bg-[#F15A24] text-white flex items-center justify-center shrink-0 shadow-xs transition-transform scale-0">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 2: Condition Payment Amount Input (No Quick Amount Buttons) -->
+            <section class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <span id="step2-badge" style="background-color: #0B3B60;" class="w-5 h-5 rounded-full text-white text-xs flex items-center justify-center font-inter theme-transition">2</span>
+                        <span id="txt-step2-title">কন্ডিশন পেমেন্টের পরিমাণ</span>
+                    </h2>
+                </div>
+
+                <div class="relative">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-inter font-bold text-lg text-slate-500">৳</span>
+                    <input type="number" id="input-amount" value="" min="1" oninput="handleCustomAmount(this.value)" placeholder="00" class="w-full pl-9 pr-10 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B3B60]/25 focus:border-[#0B3B60] font-inter font-bold text-base text-slate-900 placeholder:text-slate-400 bg-slate-50/50 transition-all tabular-nums">
+                    <button type="button" onclick="clearAmount()" id="btn-clear-amount" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer" title="Clear">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <p id="amount-error" class="text-xs text-red-600 mt-1.5 hidden font-medium"></p>
+            </section>
+
+            <!-- STEP 3: Send Money & Verification Details -->
+            <section id="step3-card" class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 space-y-3.5 theme-transition">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                        <span id="step3-badge" style="background-color: #0B3B60;" class="w-5 h-5 rounded-full text-white text-xs flex items-center justify-center font-inter theme-transition">3</span>
+                        <span id="txt-step3-title">টাকা পাঠানো ও ভেরিফিকেশন</span>
+                    </h2>
+                    <span id="wallet-account-type" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-[#0B3B60] border border-slate-200">Personal / সেন্ড মানি</span>
+                </div>
+
+                <!-- Initial Prompt Before Selecting Method -->
+                <div id="merchant-prompt-box" class="rounded-xl bg-amber-50/80 border border-amber-200/90 p-3.5 text-center">
+                    <p id="txt-select-prompt" class="text-xs font-semibold text-amber-900">
+                        অফিসিয়াল নম্বর দেখতে উপরে <b>বিকাশ</b> অথবা <b>নগদ</b> নির্বাচন করুন।
+                    </p>
+                </div>
+
+                <!-- Official Number & Dynamic Instructions Box -->
+                <div id="merchant-number-box" class="hidden rounded-xl p-3.5 border transition-colors duration-300 bg-slate-50 border-slate-200">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <div>
+                            <span id="txt-wallet-label" class="text-[11px] text-slate-500 block">অফিসিয়াল নম্বর</span>
+                            <span id="merchant-number" class="font-inter font-bold text-lg tracking-wider text-slate-900 select-all">01984928943</span>
+                        </div>
+                        <button type="button" id="btn-copy-number" onclick="copyMerchantNumber()" style="background-color: #0B3B60;" class="px-3.5 py-2 rounded-lg hover:opacity-90 active:scale-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            <span id="txt-copy-btn">কপি করুন</span>
+                        </button>
+                    </div>
+                    <ul id="instruction-steps" class="text-xs text-slate-700 space-y-1 border-t border-slate-200/70 pt-2"></ul>
+                </div>
+
+                <!-- Verification Inputs -->
+                <div class="space-y-3 pt-1">
+                    <div>
+                        <label id="txt-label-sender" class="block text-xs font-bold text-slate-700 mb-1">আপনার যে নম্বর থেকে টাকা পাঠিয়েছেন (Sender No)</label>
+                        <input type="tel" id="input-sender" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B3B60]/25 focus:border-[#0B3B60] font-inter text-sm text-slate-900 placeholder:text-slate-400 bg-slate-50/50 transition-all tabular-nums">
+                        <p id="sender-error" class="text-xs text-red-600 mt-1 hidden font-medium"></p>
+                    </div>
+                    <div>
+                        <label id="txt-label-trx" class="block text-xs font-bold text-slate-700 mb-1">ট্রান্সেকশন আইডি (TrxID)</label>
+                        <div class="relative">
+                            <input type="text" id="input-trx" maxlength="16" placeholder="যেমন: 9G74K..." class="w-full px-3.5 py-2.5 uppercase font-inter tracking-wider rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B3B60]/25 focus:border-[#0B3B60] text-sm text-slate-900 placeholder:text-slate-400 placeholder:normal-case placeholder:tracking-normal bg-slate-50/50 transition-all">
+                            <div class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 px-1.5 py-0.5 rounded bg-slate-200/60">TrxID</div>
+                        </div>
+                        <p id="trx-error" class="text-xs text-red-600 mt-1 hidden font-medium"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- VIEW 2: PAYMENT TRACKING -->
+        <main id="view-tracking" class="hidden flex-1 px-4 py-3 space-y-3.5 overflow-y-auto pb-10">
+            <!-- Search Filter Box -->
+            <div class="bg-white rounded-2xl p-3.5 shadow-xs border border-slate-200/80">
+                <label id="txt-search-label" class="block text-xs font-bold text-slate-700 mb-1.5">ট্রান্সেকশন আইডি বা নম্বর দিয়ে খুঁজুন</label>
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="input-search-tracking" oninput="renderTrackingList()" placeholder="TrxID অথবা 01XXXXXXXXX..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B3B60]/25 focus:border-[#0B3B60] text-xs font-inter text-slate-900 bg-slate-50/50">
+                </div>
+            </div>
+
+            <!-- List Header -->
+            <div class="flex items-center justify-between px-1">
+                <h3 id="txt-tracking-list-title" class="text-xs font-bold text-slate-700 uppercase tracking-wide">জমাকৃত পেমেন্টসমূহ</h3>
+                <span id="txt-tracking-count-label" class="text-[11px] font-semibold text-slate-500">মোট: 0</span>
+            </div>
+
+            <!-- Tracking Cards Container -->
+            <div id="tracking-list-container" class="space-y-2.5"></div>
+        </main>
+
+        <!-- Fixed Bottom Action Bar (Visible in Make Payment Tab) -->
+        <div id="bottom-submit-bar" class="absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-lg z-30">
+            <button type="button" id="btn-submit" onclick="submitPayment()" class="w-full py-3.5 rounded-xl font-bold text-sm text-white shadow-md transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2" style="background-color: #0B3B60;">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span id="txt-submit-btn">পেমেন্ট কনফার্ম করুন</span>
+            </button>
+        </div>
+
+        <!-- Success Modal Popup -->
+        <div id="success-modal" class="hidden fixed sm:absolute inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="bg-white w-full max-w-[390px] rounded-3xl p-5 shadow-2xl border border-slate-200 animate-modal-pop">
+                <!-- Success Check Icon -->
+                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 border-4 border-emerald-50 shadow-xs">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+
+                <h3 id="txt-modal-title" class="text-lg font-bold text-center text-slate-900">পেমেন্ট তথ্য জমা হয়েছে!</h3>
+                <p id="txt-modal-subtitle" class="text-xs text-center text-slate-500 mt-1">আপনার কন্ডিশন পেমেন্ট যাচাইকরণের জন্য গৃহীত হয়েছে।</p>
+
+                <!-- Receipt Details Card -->
+                <div class="mt-4 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 space-y-2 text-xs">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-200/80">
+                        <span id="txt-modal-track-label" class="text-slate-500">ট্র্যাকিং আইডি</span>
+                        <button type="button" onclick="copyTrackingId()" class="inline-flex items-center gap-1.5 font-inter font-bold text-slate-900 bg-white px-2 py-0.5 rounded-md border border-slate-200 hover:bg-slate-100 cursor-pointer">
+                            <span id="modal-tracking-id">SC-000000</span>
+                            <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span id="txt-modal-method-label" class="text-slate-500">পেমেন্ট মাধ্যম</span>
+                        <span id="modal-method" class="font-bold text-slate-800">bKash</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span id="txt-modal-amount-label" class="text-slate-500">পরিশোধিত পরিমাণ</span>
+                        <span id="modal-amount" class="font-inter font-bold text-emerald-600 text-sm">৳0</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span id="txt-modal-sender-label" class="text-slate-500">সেন্ডার নম্বর</span>
+                        <span id="modal-sender" class="font-inter font-semibold text-slate-800">01XXXXXXXXX</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span id="txt-modal-trx-label" class="text-slate-500">ট্রান্সেকশন আইডি</span>
+                        <span id="modal-trx" class="font-inter font-bold text-slate-900 uppercase">XXXXXXXX</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-1.5 border-t border-slate-200/80">
+                        <span id="txt-modal-status-label" class="text-slate-500">অবস্থা</span>
+                        <span id="txt-modal-status-val" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">যাচাইধীন / Pending</span>
+                    </div>
+                </div>
+
+                <!-- Modal Action Buttons -->
+                <div class="mt-4 grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="viewInTracking()" class="py-2.5 px-3 rounded-xl bg-[#0B3B60] hover:opacity-95 text-white text-xs font-bold cursor-pointer transition-all">
+                        <span id="txt-modal-view-btn">পেমেন্ট ট্র্যাকিং</span>
+                    </button>
+                    <button type="button" onclick="closeSuccessModal()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer transition-all">
+                        <span id="txt-modal-close-btn">বন্ধ করুন</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Application State
+        let currentLang = 'bn';
+        let selectedMethod = null; // 'bkash' | 'nagad' | null
+        let enteredAmount = '';
+        let paymentRecords = [];
+        const STORAGE_KEY = 'sundarban_condition_pay_records_v1';
+
+        // Payment Method Configurations
+        const METHOD_CONFIG = {
+            bkash: {
+                number: '01984928943',
+                primary: '#E2136E',
+                dark: '#9E0B4B',
+                tintBg: '#FDF2F7',
+                tintBorder: '#FBCFE8',
+                labelBn: 'বিকাশ (bKash)',
+                labelEn: 'bKash'
+            },
+            nagad: {
+                number: '01309508249',
+                primary: '#F15A24',
+                dark: '#B83B0E',
+                tintBg: '#FFF8F1',
+                tintBorder: '#FED7AA',
+                labelBn: 'নগদ (Nagad)',
+                labelEn: 'Nagad'
+            }
+        };
+
+        // Full Bilingual Translation Map
+        const TRANSLATIONS = {
+            bn: {
+                brandName: 'সুন্দরবন কুরিয়ার কন্ডিশন পে',
+                brandSub: 'কাস্টমার সার্ভিস ও পেমেন্ট পোর্টাল',
+                payableLabel: 'পরিশোধযোগ্য কন্ডিশন পেমেন্ট',
+                selectedMethodLabel: 'পেমেন্ট মাধ্যম',
+                selectDefault: 'নির্বাচন করুন',
+                tabPayment: 'পেমেন্ট করুন',
+                tabTracking: 'পেমেন্ট ট্র্যাকিং',
+                step1Title: 'পেমেন্ট মাধ্যম নির্বাচন করুন',
+                step1Hint: 'বিকাশ বা নগদ',
+                bkashTag: 'পার্সোনাল / সেন্ড মানি',
+                nagadTag: 'পার্সোনাল / সেন্ড মানি',
+                step2Title: 'কন্ডিশন পেমেন্টের পরিমাণ',
+                step3Title: 'টাকা পাঠানো ও ভেরিফিকেশন',
+                walletType: 'Personal / সেন্ড মানি',
+                selectPrompt: 'অফিসিয়াল নম্বর দেখতে উপরে <b>বিকাশ</b> অথবা <b>নগদ</b> নির্বাচন করুন।',
+                walletLabel: 'অফিসিয়াল নম্বর',
+                copyBtn: 'কপি করুন',
+                copiedBtn: 'কপি হয়েছে!',
+                labelSender: 'আপনার যে নম্বর থেকে টাকা পাঠিয়েছেন (Sender No)',
+                labelTrx: 'ট্রান্সেকশন আইডি (TrxID)',
+                trxPlaceholder: 'যেমন: 9G74K...',
+                submitBtn: 'পেমেন্ট কনফার্ম করুন',
+                searchLabel: 'ট্রান্সেকশন আইডি বা নম্বর দিয়ে খুঁজুন',
+                searchPlaceholder: 'TrxID অথবা 01XXXXXXXXX...',
+                trackingListTitle: 'জমাকৃত পেমেন্টসমূহ',
+                totalPrefix: 'মোট: ',
+                emptyTracking: 'এখনো কোনো পেমেন্ট জমা দেওয়া হয়নি।',
+                statusPending: 'যাচাইধীন / Pending',
+                modalTitle: 'পেমেন্ট তথ্য জমা হয়েছে!',
+                modalSubtitle: 'আপনার কন্ডিশন পেমেন্ট যাচাইকরণের জন্য গৃহীত হয়েছে।',
+                modalTrackLabel: 'ট্র্যাকিং আইডি',
+                modalMethodLabel: 'পেমেন্ট মাধ্যম',
+                modalAmountLabel: 'পরিশোধিত পরিমাণ',
+                modalSenderLabel: 'সেন্ডার নম্বর',
+                modalTrxLabel: 'ট্রান্সেকশন আইডি',
+                modalStatusLabel: 'অবস্থা',
+                modalViewBtn: 'পেমেন্ট ট্র্যাকিং',
+                modalCloseBtn: 'বন্ধ করুন',
+                errMethod: 'অনুগ্রহ করে উপরে বিকাশ অথবা নগদ নির্বাচন করুন।',
+                errAmount: 'অনুগ্রহ করে সঠিক টাকার পরিমাণ লিখুন (কমপক্ষে ৳১)।',
+                errSender: 'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।',
+                errTrx: 'অনুগ্রহ করে সঠিক ট্রান্সেকশন আইডি (TrxID) লিখুন।',
+                toastCopied: 'কপি হয়েছে: ',
+                toastReset: 'ডিফল্ট থিম সেট করা হয়েছে।',
+                instructions: {
+                    bkash: [
+                        '• আপনার <b>bKash</b> অ্যাপে গিয়ে <b>Send Money</b> অপশনে যান।',
+                        '• প্রাপক হিসেবে উপরের নম্বরটি দিন এবং <b>৳<span class="live-amt">00</span></b> টাকা পাঠান।',
+                        '• টাকা পাঠানো সফল হলে নিচের ঘরে আপনার নম্বর ও <b>TrxID</b> দিন।'
+                    ],
+                    nagad: [
+                        '• আপনার <b>Nagad</b> অ্যাপে গিয়ে <b>Send Money</b> অপশনে যান।',
+                        '• প্রাপক হিসেবে উপরের নম্বরটি দিন এবং <b>৳<span class="live-amt">00</span></b> টাকা পাঠান।',
+                        '• টাকা পাঠানো সফল হলে নিচের ঘরে আপনার নম্বর ও <b>TrxID</b> দিন।'
+                    ]
+                }
+            },
+            en: {
+                brandName: 'Sundarban Courier Condition Pay',
+                brandSub: 'Customer Service & Payment Portal',
+                payableLabel: 'Payable Condition Amount',
+                selectedMethodLabel: 'Payment Method',
+                selectDefault: 'Select Method',
+                tabPayment: 'Make Payment',
+                tabTracking: 'Payment Tracking',
+                step1Title: 'Select Payment Method',
+                step1Hint: 'bKash or Nagad',
+                bkashTag: 'Personal / Send Money',
+                nagadTag: 'Personal / Send Money',
+                step2Title: 'Condition Payment Amount',
+                step3Title: 'Send Money & Verification',
+                walletType: 'Personal / Send Money',
+                selectPrompt: 'Please select <b>bKash</b> or <b>Nagad</b> above to view the official number.',
+                walletLabel: 'Official Wallet Number',
+                copyBtn: 'Copy',
+                copiedBtn: 'Copied!',
+                labelSender: 'Your Sender Mobile Number (Sender No)',
+                labelTrx: 'Transaction ID (TrxID)',
+                trxPlaceholder: 'e.g. 9G74K...',
+                submitBtn: 'Confirm Payment',
+                searchLabel: 'Search by TrxID or Sender Number',
+                searchPlaceholder: 'TrxID or 01XXXXXXXXX...',
+                trackingListTitle: 'Submitted Payments',
+                totalPrefix: 'Total: ',
+                emptyTracking: 'No payments submitted yet.',
+                statusPending: 'Pending Verification',
+                modalTitle: 'Payment Submitted!',
+                modalSubtitle: 'Your condition payment has been received for verification.',
+                modalTrackLabel: 'Tracking ID',
+                modalMethodLabel: 'Payment Method',
+                modalAmountLabel: 'Paid Amount',
+                modalSenderLabel: 'Sender Number',
+                modalTrxLabel: 'Transaction ID',
+                modalStatusLabel: 'Status',
+                modalViewBtn: 'Payment Tracking',
+                modalCloseBtn: 'Close',
+                errMethod: 'Please select bKash or Nagad above first.',
+                errAmount: 'Please enter a valid payment amount (minimum ৳1).',
+                errSender: 'Enter a valid 11-digit Bangladeshi number starting with 01.',
+                errTrx: 'Please enter a valid Transaction ID (TrxID).',
+                toastCopied: 'Copied: ',
+                toastReset: 'Reset to default theme.',
+                instructions: {
+                    bkash: [
+                        '• Open your <b>bKash</b> app and go to <b>Send Money</b>.',
+                        '• Enter the official number above and send <b>৳<span class="live-amt">00</span></b>.',
+                        '• Once sent, enter your Sender Number and <b>TrxID</b> below.'
+                    ],
+                    nagad: [
+                        '• Open your <b>Nagad</b> app and go to <b>Send Money</b>.',
+                        '• Enter the official number above and send <b>৳<span class="live-amt">00</span></b>.',
+                        '• Once sent, enter your Sender Number and <b>TrxID</b> below.'
+                    ]
+                }
+            }
+        };
+
+        // Initialize on Window Load
+        window.onload = function() {
+            loadRecords();
+            updateTrackingBadge();
+            renderTrackingList();
+        };
+
+        // Toast Notification Helper
+        let toastTimeout = null;
+        function showToast(text, icon = 'ℹ️') {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-text').textContent = text;
+            document.getElementById('toast-icon').textContent = icon;
+            banner.classList.remove('opacity-0', '-translate-y-2');
+            banner.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.remove('opacity-100', 'translate-y-0');
+                banner.classList.add('opacity-0', '-translate-y-2');
+            }, 2800);
+        }
+
+        // Select Payment Method ('bkash' or 'nagad')
+        function selectMethod(method) {
+            selectedMethod = method;
+            const cfg = METHOD_CONFIG[method];
+            const t = TRANSLATIONS[currentLang];
+
+            // Apply Dynamic Theme Colors
+            document.getElementById('app-header').style.background = `linear-gradient(135deg, ${cfg.primary} 0%, ${cfg.dark} 100%)`;
+            document.getElementById('step1-badge').style.backgroundColor = cfg.primary;
+            document.getElementById('step2-badge').style.backgroundColor = cfg.primary;
+            document.getElementById('step3-badge').style.backgroundColor = cfg.primary;
+            document.getElementById('btn-copy-number').style.backgroundColor = cfg.primary;
+            document.getElementById('btn-submit').style.backgroundColor = cfg.primary;
+            document.getElementById('btn-reset-theme').classList.remove('hidden');
+
+            // Update Active Tab Color
+            const payTab = document.getElementById('tab-payment');
+            const trkTab = document.getElementById('tab-tracking');
+            if (!payTab.classList.contains('text-slate-600')) {
+                payTab.style.backgroundColor = cfg.primary;
+            }
+            if (!trkTab.classList.contains('text-slate-600')) {
+                trkTab.style.backgroundColor = cfg.primary;
+            }
+
+            // Update Header Method Badge
+            document.getElementById('header-method-dot').style.backgroundColor = cfg.primary;
+            document.getElementById('header-method-name').textContent = currentLang === 'bn' ? cfg.labelBn : cfg.labelEn;
+
+            // Update Option Cards Visual State
+            const cardBkash = document.getElementById('card-bkash');
+            const cardNagad = document.getElementById('card-nagad');
+            const checkBkash = document.getElementById('check-bkash');
+            const checkNagad = document.getElementById('check-nagad');
+
+            if (method === 'bkash') {
+                cardBkash.className = 'relative rounded-xl px-3.5 py-2.5 border-2 border-[#E2136E] bg-[#FDF2F7] text-left transition-all duration-200 flex items-center justify-between cursor-pointer shadow-xs';
+                checkBkash.classList.replace('scale-0', 'scale-100');
+
+                cardNagad.className = 'relative rounded-xl px-3.5 py-2.5 border-2 border-slate-200 bg-slate-50/40 hover:border-[#F15A24]/50 hover:bg-[#FFF8F1]/40 text-left transition-all duration-200 flex items-center justify-between cursor-pointer';
+                checkNagad.classList.replace('scale-100', 'scale-0');
+            } else {
+                cardNagad.className = 'relative rounded-xl px-3.5 py-2.5 border-2 border-[#F15A24] bg-[#FFF8F1] text-left transition-all duration-200 flex items-center justify-between cursor-pointer shadow-xs';
+                checkNagad.classList.replace('scale-0', 'scale-100');
+
+                cardBkash.className = 'relative rounded-xl px-3.5 py-2.5 border-2 border-slate-200 bg-slate-50/40 hover:border-[#E2136E]/50 hover:bg-[#FDF2F7]/40 text-left transition-all duration-200 flex items-center justify-between cursor-pointer';
+                checkBkash.classList.replace('scale-100', 'scale-0');
+            }
+
+            // Show Merchant Number Box
+            document.getElementById('merchant-prompt-box').classList.add('hidden');
+            const numBox = document.getElementById('merchant-number-box');
+            numBox.classList.remove('hidden');
+            numBox.style.backgroundColor = cfg.tintBg;
+            numBox.style.borderColor = cfg.tintBorder;
+            document.getElementById('merchant-number').textContent = cfg.number;
+
+            renderInstructions();
+        }
+
+        // Render Dynamic Step 3 Instructions
+        function renderInstructions() {
+            if (!selectedMethod) return;
+            const list = document.getElementById('instruction-steps');
+            list.innerHTML = TRANSLATIONS[currentLang].instructions[selectedMethod]
+                .map(line => `<li>${line}</li>`)
+                .join('');
+            syncLiveAmountDisplay();
+        }
+
+        function syncLiveAmountDisplay() {
+            const val = enteredAmount && Number(enteredAmount) > 0 ? Number(enteredAmount) : '00';
+            document.querySelectorAll('.live-amt').forEach(node => {
+                node.textContent = val;
+            });
+        }
+
+        // Reset Payment Method Selection
+        function resetSelection() {
+            selectedMethod = null;
+            const defaultColor = '#0B3B60';
+
+            document.getElementById('app-header').style.background = 'linear-gradient(135deg, #0B3B60 0%, #06243D 100%)';
+            document.getElementById('step1-badge').style.backgroundColor = defaultColor;
+            document.getElementById('step2-badge').style.backgroundColor = defaultColor;
+            document.getElementById('step3-badge').style.backgroundColor = defaultColor;
+            document.getElementById('btn-submit').style.backgroundColor = defaultColor;
+            document.getElementById('btn-reset-theme').classList.add('hidden');
+
+            const payTab = document.getElementById('tab-payment');
+            const trkTab = document.getElementById('tab-tracking');
+            if (!payTab.classList.contains('text-slate-600')) payTab.style.backgroundColor = defaultColor;
+            if (!trkTab.classList.contains('text-slate-600')) trkTab.style.backgroundColor = defaultColor;
+
+            document.getElementById('header-method-dot').style.backgroundColor = '#F59E0B';
+            document.getElementById('header-method-name').textContent = TRANSLATIONS[currentLang].selectDefault;
+
+            document.getElementById('card-bkash').className = 'relative rounded-xl px-3.5 py-2.5 border-2 border-slate-200 bg-slate-50/40 hover:border-[#E2136E]/50 hover:bg-[#FDF2F7]/40 text-left transition-all duration-200 flex items-center justify-between cursor-pointer';
+            document.getElementById('check-bkash').classList.replace('scale-100', 'scale-0');
+
+            document.getElementById('card-nagad').className = 'relative rounded-xl px-3.5 py-2.5 border-2 border-slate-200 bg-slate-50/40 hover:border-[#F15A24]/50 hover:bg-[#FFF8F1]/40 text-left transition-all duration-200 flex items-center justify-between cursor-pointer';
+            document.getElementById('check-nagad').classList.replace('scale-100', 'scale-0');
+
+            document.getElementById('merchant-prompt-box').classList.remove('hidden');
+            document.getElementById('merchant-number-box').classList.add('hidden');
+            showToast(TRANSLATIONS[currentLang].toastReset, '🔄');
+        }
+
+        // Amount Input Handling
+        function handleCustomAmount(val) {
+            enteredAmount = val;
+            const headerAmt = document.getElementById('header-amount');
+            const clearBtn = document.getElementById('btn-clear-amount');
+            const errEl = document.getElementById('amount-error');
+
+            if (val && Number(val) > 0) {
+                headerAmt.textContent = Number(val);
+                clearBtn.classList.remove('hidden');
+                errEl.classList.add('hidden');
+            } else {
+                headerAmt.textContent = '00';
+                clearBtn.classList.toggle('hidden', !val);
+            }
+            syncLiveAmountDisplay();
+        }
+
+        function clearAmount() {
+            const input = document.getElementById('input-amount');
+            input.value = '';
+            handleCustomAmount('');
+            input.focus();
+        }
+
+        // Copy Official Number to Clipboard
+        function copyMerchantNumber() {
+            const num = document.getElementById('merchant-number').textContent.trim();
+            copyTextToClipboard(num, () => {
+                const btnLabel = document.getElementById('txt-copy-btn');
+                btnLabel.textContent = TRANSLATIONS[currentLang].copiedBtn;
+                showToast(TRANSLATIONS[currentLang].toastCopied + num, '✅');
+                setTimeout(() => {
+                    btnLabel.textContent = TRANSLATIONS[currentLang].copyBtn;
+                }, 2000);
+            });
+        }
+
+        function copyTrackingId() {
+            const trackId = document.getElementById('modal-tracking-id').textContent.trim();
+            copyTextToClipboard(trackId, () => {
+                showToast(TRANSLATIONS[currentLang].toastCopied + trackId, '✅');
+            });
+        }
+
+        function copyTextToClipboard(text, callback) {
+            const temp = document.createElement('input');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                if (callback) callback();
+            } catch (e) {
+                showToast(text, '📋');
+            }
+            document.body.removeChild(temp);
+        }
+
+        // Tab Switching ('payment' | 'tracking')
+        function switchTab(tabName) {
+            const viewPayment = document.getElementById('view-payment');
+            const viewTracking = document.getElementById('view-tracking');
+            const bottomBar = document.getElementById('bottom-submit-bar');
+            const tabPay = document.getElementById('tab-payment');
+            const tabTrk = document.getElementById('tab-tracking');
+            const activeColor = selectedMethod ? METHOD_CONFIG[selectedMethod].primary : '#0B3B60';
+
+            if (tabName === 'payment') {
+                viewPayment.classList.remove('hidden');
+                viewTracking.classList.add('hidden');
+                bottomBar.classList.remove('hidden');
+
+                tabPay.className = 'py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer text-white shadow-xs';
+                tabPay.style.backgroundColor = activeColor;
+
+                tabTrk.className = 'py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer text-slate-600 hover:bg-slate-50';
+                tabTrk.style.backgroundColor = 'transparent';
+            } else {
+                viewPayment.classList.add('hidden');
+                viewTracking.classList.remove('hidden');
+                bottomBar.classList.add('hidden');
+
+                tabTrk.className = 'py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer text-white shadow-xs';
+                tabTrk.style.backgroundColor = activeColor;
+
+                tabPay.className = 'py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer text-slate-600 hover:bg-slate-50';
+                tabPay.style.backgroundColor = 'transparent';
+
+                renderTrackingList();
+            }
+        }
+
+        // Form Validation & Submission
+        function submitPayment() {
+            const t = TRANSLATIONS[currentLang];
+            const amountVal = Number(document.getElementById('input-amount').value);
+            const senderVal = document.getElementById('input-sender').value.trim();
+            const trxVal = document.getElementById('input-trx').value.trim().toUpperCase();
+
+            // Clear previous inline errors
+            document.getElementById('amount-error').classList.add('hidden');
+            document.getElementById('sender-error').classList.add('hidden');
+            document.getElementById('trx-error').classList.add('hidden');
+
+            if (!selectedMethod) {
+                showToast(t.errMethod, '⚠️');
+                return;
+            }
+            if (!amountVal || amountVal < 1) {
+                const err = document.getElementById('amount-error');
+                err.textContent = t.errAmount;
+                err.classList.remove('hidden');
+                document.getElementById('input-amount').focus();
+                showToast(t.errAmount, '⚠️');
+                return;
+            }
+            if (!/^01[3-9]\d{8}$/.test(senderVal)) {
+                const err = document.getElementById('sender-error');
+                err.textContent = t.errSender;
+                err.classList.remove('hidden');
+                document.getElementById('input-sender').focus();
+                showToast(t.errSender, '⚠️');
+                return;
+            }
+            if (!trxVal || trxVal.length < 4) {
+                const err = document.getElementById('trx-error');
+                err.textContent = t.errTrx;
+                err.classList.remove('hidden');
+                document.getElementById('input-trx').focus();
+                showToast(t.errTrx, '⚠️');
+                return;
+            }
+
+            // Generate Unique Tracking ID & Save Record
+            const trackingId = 'SC-' + Math.floor(100000 + Math.random() * 900000);
+            const now = new Date();
+            const timestamp = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ' • ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            const newRecord = {
+                trackingId,
+                method: selectedMethod,
+                amount: amountVal,
+                sender: senderVal,
+                trxId: trxVal,
+                timestamp,
+                status: 'pending'
+            };
+
+            paymentRecords.unshift(newRecord);
+            saveRecords();
+            updateTrackingBadge();
+
+            // Populate & Show Success Modal
+            document.getElementById('modal-tracking-id').textContent = trackingId;
+            document.getElementById('modal-method').textContent = selectedMethod === 'bkash' ? 'বিকাশ (bKash)' : 'নগদ (Nagad)';
+            document.getElementById('modal-amount').textContent = '৳' + amountVal;
+            document.getElementById('modal-sender').textContent = senderVal;
+            document.getElementById('modal-trx').textContent = trxVal;
+            document.getElementById('success-modal').classList.remove('hidden');
+
+            // Reset Form Inputs
+            clearAmount();
+            document.getElementById('input-sender').value = '';
+            document.getElementById('input-trx').value = '';
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+
+        function viewInTracking() {
+            closeSuccessModal();
+            switchTab('tracking');
+        }
+
+        // LocalStorage Helpers
+        function loadRecords() {
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                paymentRecords = stored ? JSON.parse(stored) : [];
+            } catch (e) {
+                paymentRecords = [];
+            }
+        }
+
+        function saveRecords() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(paymentRecords));
+            } catch (e) {}
+        }
+
+        function updateTrackingBadge() {
+            document.getElementById('nav-history-badge').textContent = paymentRecords.length;
+            document.getElementById('txt-tracking-count-label').textContent = TRANSLATIONS[currentLang].totalPrefix + paymentRecords.length;
+        }
+
+        // Render Payment Tracking List
+        function renderTrackingList() {
+            const container = document.getElementById('tracking-list-container');
+            const query = (document.getElementById('input-search-tracking').value || '').trim().toLowerCase();
+            const t = TRANSLATIONS[currentLang];
+
+            updateTrackingBadge();
+
+            const filtered = paymentRecords.filter(item =>
+                item.trxId.toLowerCase().includes(query) ||
+                item.sender.includes(query) ||
+                item.trackingId.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200/80 shadow-2xs">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-500">${t.emptyTracking}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const isBkash = item.method === 'bkash';
+                const badgeStyle = isBkash
+                    ? 'bg-[#FDF2F7] text-[#E2136E] border-[#FBCFE8]'
+                    : 'bg-[#FFF8F1] text-[#F15A24] border-[#FED7AA]';
+                const methodName = isBkash ? 'bKash' : 'Nagad';
+
+                return `
+                    <div class="bg-white rounded-2xl p-3.5 shadow-xs border border-slate-200/80 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md border text-[11px] font-inter font-bold ${badgeStyle}">${methodName}</span>
+                                <span class="font-inter text-xs font-bold text-slate-600">${item.trackingId}</span>
+                            </div>
+                            <span class="font-inter font-bold text-base text-slate-900 tabular-nums">৳${item.amount}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs pt-1.5 border-t border-slate-100">
+                            <div>
+                                <span class="text-slate-500 block text-[11px]">TrxID: <b class="text-slate-800 font-inter tracking-wider">${item.trxId}</b></span>
+                                <span class="text-slate-500 block text-[11px] font-inter mt-0.5">Sender: ${item.sender}</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">${t.statusPending}</span>
+                                <span class="block text-[10px] text-slate-400 font-inter mt-1">${item.timestamp}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Toggle Bilingual UI ('bn' <-> 'en')
+        function toggleLanguage() {
+            currentLang = currentLang === 'bn' ? 'en' : 'bn';
+            const t = TRANSLATIONS[currentLang];
+
+            const bnPill = document.getElementById('lang-bn');
+            const enPill = document.getElementById('lang-en');
+
+            if (currentLang === 'bn') {
+                bnPill.className = 'px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold shadow-xs transition-all';
+                enPill.className = 'px-2.5 py-0.5 rounded-full text-white transition-all font-inter';
+            } else {
+                enPill.className = 'px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold shadow-xs transition-all font-inter';
+                bnPill.className = 'px-2.5 py-0.5 rounded-full text-white transition-all';
+            }
+
+            // Update Header & Navigation
+            document.getElementById('txt-brand-name').textContent = t.brandName;
+            document.getElementById('txt-brand-sub').textContent = t.brandSub;
+            document.getElementById('txt-payable-label').textContent = t.payableLabel;
+            document.getElementById('txt-selected-method-label').textContent = t.selectedMethodLabel;
+
+            if (selectedMethod) {
+                document.getElementById('header-method-name').textContent = currentLang === 'bn'
+                    ? METHOD_CONFIG[selectedMethod].labelBn
+                    : METHOD_CONFIG[selectedMethod].labelEn;
+            } else {
+                document.getElementById('header-method-name').textContent = t.selectDefault;
+            }
+
+            document.getElementById('txt-tab-payment').textContent = t.tabPayment;
+            document.getElementById('txt-tab-tracking').textContent = t.tabTracking;
+
+            // Update Steps
+            document.getElementById('txt-step1-title').textContent = t.step1Title;
+            document.getElementById('txt-step1-hint').textContent = t.step1Hint;
+            document.getElementById('txt-bkash-tag').textContent = t.bkashTag;
+            document.getElementById('txt-nagad-tag').textContent = t.nagadTag;
+            document.getElementById('txt-step2-title').textContent = t.step2Title;
+            document.getElementById('txt-step3-title').textContent = t.step3Title;
+            document.getElementById('wallet-account-type').textContent = t.walletType;
+            document.getElementById('txt-select-prompt').innerHTML = t.selectPrompt;
+            document.getElementById('txt-wallet-label').textContent = t.walletLabel;
+            document.getElementById('txt-copy-btn').textContent = t.copyBtn;
+            document.getElementById('txt-label-sender').textContent = t.labelSender;
+            document.getElementById('txt-label-trx').textContent = t.labelTrx;
+            document.getElementById('input-trx').placeholder = t.trxPlaceholder;
+            document.getElementById('txt-submit-btn').textContent = t.submitBtn;
+
+            // Update Tracking View
+            document.getElementById('txt-search-label').textContent = t.searchLabel;
+            document.getElementById('input-search-tracking').placeholder = t.searchPlaceholder;
+            document.getElementById('txt-tracking-list-title').textContent = t.trackingListTitle;
+
+            // Update Modal
+            document.getElementById('txt-modal-title').textContent = t.modalTitle;
+            document.getElementById('txt-modal-subtitle').textContent = t.modalSubtitle;
+            document.getElementById('txt-modal-track-label').textContent = t.modalTrackLabel;
+            document.getElementById('txt-modal-method-label').textContent = t.modalMethodLabel;
+            document.getElementById('txt-modal-amount-label').textContent = t.modalAmountLabel;
+            document.getElementById('txt-modal-sender-label').textContent = t.modalSenderLabel;
+            document.getElementById('txt-modal-trx-label').textContent = t.modalTrxLabel;
+            document.getElementById('txt-modal-status-label').textContent = t.modalStatusLabel;
+            document.getElementById('txt-modal-status-val').textContent = t.statusPending;
+            document.getElementById('txt-modal-view-btn').textContent = t.modalViewBtn;
+            document.getElementById('txt-modal-close-btn').textContent = t.modalCloseBtn;
+
+            renderInstructions();
+            renderTrackingList();
+        }
+    </script>
+</body>
+</html>
